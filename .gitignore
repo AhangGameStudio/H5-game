@@ -1,0 +1,69 @@
+# Unity generated
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+
+# Visual Studio generated
+/.vs/
+/[Ll]ogs/
+/[Uu]nity.VisualStudioSolutionFile.xml
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+
+# OS generated
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Custom additions
+/[Ee]xportedObj/
+/[Aa]ssets/[Bb]undle[Ll]ocal/
+/[Aa]ssets/[Ss]treamingAssets/aa.meta
+/[Aa]ssets/[Ss]treamingAssets/aa/
+/[Aa]ssets/Plugins/Editor/JetBrains/
+
+# Android specific
+/[Aa]ssets/Plugins/Android/libs/
+*.apk
+*.aab
+
+# iOS specific
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Build folders
+/[Bb]uild*
+
+# CI/CD
+/.github/workflows/
+/build_output/
+
+# Local configs
+/[Aa]ssets/[Rr]esources/[Ll]ocalization/
+/[Aa]ssets/[Rr]esources/[Ss]ettings/
+
+# Cache files
+*.cache
+*.pid
+*.seed
+*.pid.lock
+
+# Logs
+*.log
+
+# Unity Package Manager
+/[Pp]ackages/[Ll]ibrary/
+/[Pp]ackages/[Ll]ockfile
