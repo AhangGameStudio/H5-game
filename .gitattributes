@@ -1,0 +1,15 @@
+# Unity项目相关文件类型
+*.cs linguist-language=C#
+*.unity linguist-language=Unity
+*.asset linguist-language=Unity
+*.mat linguist-language=Unity
+*.fbx linguist-language=Unity
+*.png linguist-language=Unity
+*.jpg linguist-language=Unity
+
+# 防止GitHub错误识别项目类型
+*.csproj linguist-documentation=false
+*.sln linguist-documentation=false
+
+# 禁用不必要的GitHub Actions自动扫描
+/.github/workflows/* linguist-documentation=false
