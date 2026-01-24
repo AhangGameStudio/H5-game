@@ -1,0 +1,82 @@
+name: Android Build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  release:
+    types: [ published ]
+
+jobs:
+  build:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: '11'
+          distribution: 'temurin'
+          cache: gradle
+
+      - name: Install Unity Hub
+        uses: game-ci/unity-hub@v2
+        with:
+          unity-version: '2022.3.25f1'
+
+      - name: Configure Unity license
+        uses: game-ci/unity-activate@v2
+        with:
+          unity-version: '2022.3.25f1'
+          unity-username: ${{ secrets.UNITY_USERNAME }}
+          unity-password: ${{ secrets.UNITY_PASSWORD }}
+          unity-authenticator-key: ${{ secrets.UNITY_AUTHENTICATOR_KEY }}
+
+      - name: Cache Unity Library
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: ${{ runner.os }}-unity-${{ hashFiles('**/Packages-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-unity-
+
+      - name: Build Android APK
+        uses: game-ci/unity-build@v4
+        with:
+          unity-version: '2022.3.25f1'
+          build-target: Android
+          output-path: build_output
+          custom-parameters: '-batchmode -nographics -logFile build.log'
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: build_output/*.apk
+          retention-days: 14
+
+      - name: Upload Build Log
+        uses: actions/upload-artifact@v4
+        with:
+          name: unity-build-log
+          path: build.log
+          retention-days: 7
+
+      - name: Deactivate Unity license
+        if: always()
+        uses: game-ci/unity-deactivate@v2
+
+      - name: Upload to Release (if release)
+        if: github.event_name == 'release'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build_output/*.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
